@@ -2,6 +2,12 @@
 #include <stdlib.h>
 #include "ht.h"
 
+/*
+ Briana Vicente => 2023 - 2111 ;
+ Delfina Ramos  => 2023 - 0596 ;
+ Rodolfo Guzman => 2023 - 0090 ;
+*/
+
 int main()
 {
     int m = 0, chave = 0, i = 0;
