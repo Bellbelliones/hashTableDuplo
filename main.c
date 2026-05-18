@@ -6,11 +6,31 @@ int main()
 {
     int m = 0, chave = 0, i = 0;
     char op;
-    printf("╔══════════════════════════════╗\n");
-    printf("║       Pegando o Tamanho      ║\n");
-    printf("╚══════════════════════════════╝\n");
-    printf("Digite quantos números vai digitar: ");
-    scanf("%d", &m);
+    while (m <= 1)
+    {
+        limpaTela();
+        printf("╔══════════════════════════════╗\n");
+        printf("║       Pegando o Tamanho      ║\n");
+        printf("╠══════════════════════════════╣\n");
+        printf("║  Ao inserir a quantidade de  ║\n");
+        printf("║  numeros que vai inserir     ║\n");
+        printf("║  devera ter em conta que:    ║\n");
+        printf("║                              ║\n");
+        printf("║ -O número deve ser n > 1     ║\n");
+        printf("║ -Se possivel, primo(opcional)║\n");
+        printf("║                              ║\n");
+        printf("╚══════════════════════════════╝\n");
+
+        printf("Digite quantos números vai digitar: ");
+        scanf("%d", &m);
+        if (m <= 1)
+        {
+            printf("╔═════════════════════════════════════════════════════╗\n");
+            printf("║  O numero que inseriu e menor ou igual que 1        ║\n");
+            printf("╚═════════════════════════════════════════════════════╝\n");
+        }
+        pausarTela();
+    }
     cn tabela[m];
 
     // Essa função está a se responsabilizar por colocar todos os espaços do vector como vazio
@@ -40,14 +60,19 @@ int main()
                 printf("╚══════════════════════════════╝\n");
                 scanf("%d", &chave);
                 if (inserir(tabela, chave, m) == 0)
+                {
+                    printf("╔══════════════════════════════╗\n");
+                    printf("║        Chave Inserida        ║\n");
+                    printf("╚══════════════════════════════╝\n");
                     i = i + 1;
-            }
-            else if (inserir(tabela, chave, m) == 2)
-            {
+                }
+                else if (inserir(tabela, chave, m) == 2)
+                {
 
-                printf("╔══════════════════════════════╗\n");
-                printf("║   Chave Já existente Cheio   ║\n");
-                printf("╚══════════════════════════════╝\n");
+                    printf("╔══════════════════════════════╗\n");
+                    printf("║      Chave Já existente      ║\n");
+                    printf("╚══════════════════════════════╝\n");
+                }
             }
             else
             {
@@ -58,19 +83,34 @@ int main()
 
             break;
         case 'b':
-
-            printf("╔══════════════════════════════╗\n");
-            printf("║        Insira a Chave        ║\n");
-            printf("╚══════════════════════════════╝\n");
-            scanf("%d", &chave);
-            if (remover(tabela, chave, m) == 0)
+            if (i >= 1)
             {
-                printf("Chave Eliminada com sucesso\n");
-                i = i - 1;
+                imprimir(tabela, m);
+                printf("╔══════════════════════════════╗\n");
+                printf("║        Insira a Chave        ║\n");
+                printf("╚══════════════════════════════╝\n");
+                scanf("%d", &chave);
+                if (remover(tabela, chave, m) == 0)
+                {
+
+                    printf("╔══════════════════════════════╗\n");
+                    printf("║ Chave Eliminada com sucesso  ║\n");
+                    printf("╚══════════════════════════════╝\n");
+                    i = i - 1;
+                }
+                else
+                {
+                    printf("╔══════════════════════════════╗\n");
+                    printf("║     Chave não encontrada     ║\n");
+                    printf("╚══════════════════════════════╝\n");
+                }
             }
             else
             {
-                printf("Chave não encontrada\n");
+
+                printf("╔══════════════════════════════╗\n");
+                printf("║   Insira ao menos uma chave  ║\n");
+                printf("╚══════════════════════════════╝\n");
             }
             break;
         case 'c':
@@ -87,9 +127,18 @@ int main()
             printf("╚══════════════════════════════╝\n");
             scanf("%d", &chave);
             if (pesquisar(tabela, chave, m) != -1)
-                printf("Chave Encontrada Na posição: %d\n", pesquisar(tabela, chave, m));
+            {
+
+                printf("╔═══════════════════════════════════╗\n");
+                printf("║  Chave Encontrada Na posição: %d  ║\n", pesquisar(tabela, chave, m));
+                printf("╚═══════════════════════════════════╝\n");
+            }
             else
-                printf("Chave não encontrada\n");
+            {
+                printf("╔═══════════════════════════════════╗\n");
+                printf("║        Chave não encontrada       ║\n");
+                printf("╚═══════════════════════════════════╝\n");
+            }
 
             break;
         case 's':
@@ -105,23 +154,6 @@ int main()
         }
         pausarTela();
     }
-    // Enquanto não percorrer todo vetor, percorre
-    while (i < m)
-    {
-        limpaTela();
-        imprimir(tabela, m);
-        printf("Insira o numero: ");
-        scanf("%d", &chave);
-        if (chave != -1)
-        {
-            if (inserir(tabela, chave, m) == 0)
-                i = i + 1;
-        }
-        else
-            break;
-    }
 
-    limpaTela();
-    imprimir(tabela, m);
     return 0;
 }
